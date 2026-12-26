@@ -1,41 +1,105 @@
+<div align="center">
+
+<img src="assets/images/icon.png" width="128" alt="bizzbridge logo: a mirrored red B beside a white B">
+
 # bizzbridge mobile
 
-The bizzbridge website as an Android and iOS app. Expo SDK 58, TypeScript, Expo Router. It uses the same API,
-accounts, addresses and colours as the website.
+**Find skilled craftspeople in Lagos, send a request and follow the job from start to finish.**
+
+The Android and iOS app for [bizzbridge](https://github.com/otikanelson/BizzBridge), an open-source artisan marketplace.
+
+![Expo SDK 58](https://img.shields.io/badge/Expo-SDK_58-ef4444?logo=expo&logoColor=white&labelColor=111827)
+![React Native 0.88](https://img.shields.io/badge/React_Native-0.88-ef4444?logo=react&logoColor=white&labelColor=111827)
+![TypeScript](https://img.shields.io/badge/TypeScript-6-ef4444?logo=typescript&logoColor=white&labelColor=111827)
+![Android and iOS](https://img.shields.io/badge/Platform-Android_+_iOS-fbbf24?labelColor=111827)
+
+[Features](#features) ·
+[Run it](#run-it) ·
+[Project structure](#project-structure) ·
+[Build and publish](#build-and-publish) ·
+[**Website**](https://bizzbridge.vercel.app)
+
+<img src="https://raw.githubusercontent.com/otikanelson/BizzBridge/main/bizzbridge-app-ad.jpeg" width="18.6%" alt="Welcome screen with buttons to browse services or join as an artisan">
+<img src="https://raw.githubusercontent.com/otikanelson/BizzBridge/main/bizzbridge-app-home.jpeg" width="17.5%" alt="Home screen with search, featured services and categories">
+<img src="https://raw.githubusercontent.com/otikanelson/BizzBridge/main/bizzbridge-app-services.jpeg" width="19.3%" alt="List of services with ratings, prices and locations">
+<img src="https://raw.githubusercontent.com/otikanelson/BizzBridge/main/bizzbridge-app-service.jpeg" width="19.1%" alt="A metalwork service with three priced options and a request button">
+<img src="https://raw.githubusercontent.com/otikanelson/BizzBridge/main/bizzbridge-app-dash.jpeg" width="19.5%" alt="Artisan dashboard with job counts and a new request to accept or decline">
+
+<sub>Welcome · Home · Services · Service details · Artisan dashboard</sub>
+
+</div>
+
+## Features
+
+<img src="https://raw.githubusercontent.com/otikanelson/BizzBridge/main/WhatsApp%20Image%202026-12-24%20at%2005.53.23.jpeg" align="right" width="38%" alt="Four screens: services list, service details, chat with a customer, and the advert builder preview">
+
+**For customers**
+
+- Search by craft, Lagos LGA and price, and save services for later
+- Request a service at a fixed, tiered or quoted price
+- Track each order from request to review
+- Try everything with one tap on a shared demo account
+
+**For artisans**
+
+- Accept or decline requests from a dashboard that also shows jobs, listings and ratings
+- Add and edit services with photos from the camera or gallery
+- Build an advert for each service and preview it before it goes live
+
+**For everyone**
+
+- Chat about a request without leaving the app
+- Push notifications for requests, bookings and messages
+- Light and dark themes
+- Screens you have already opened still show without a connection
+- Block, report, change your password or delete your account
+
+> [!NOTE]
+> This is a demo with sample data. bizzbridge does not handle payments, and generated agreements are samples, not legal
+> documents.
+
+<br clear="right">
 
 ## Run it
 
-```bash
-# 1. The API (from the repo root). Needs MongoDB and backend/.env, see the main README.
-cd backend && npm install && npm run db:seed && npm run dev
+You need **Node 22** and [Expo Go](https://expo.dev/go) on your phone, or an Android emulator.
 
-# 2. The app, in another terminal
-cd mobile && npm install && npx expo start
+**1. Install**
+
+```bash
+git clone https://github.com/otikanelson/Bizzbridge-mobile-app.git
+cd Bizzbridge-mobile-app
+npm install
+cp .env.example .env
 ```
 
-Scan the QR code with Expo Go, or press `a` for an Android emulator. The phone and computer must be on the same Wi-Fi.
-While developing, the app finds the API by itself at port 5000 of the computer running `expo start`. To use another
-API, copy `.env.example` to `.env` and set `EXPO_PUBLIC_API_URL`, then restart with `npx expo start -c`.
+**2. Choose an API**
 
-If the app opens but nothing loads, Windows Firewall is usually blocking port 5000: allow Node.js on private networks.
+| API | What to do |
+| --- | --- |
+| **The live demo API** (quickest) | In `.env`, set `EXPO_PUBLIC_API_URL=https://biz-bridge-marketplacebackend.vercel.app/api` |
+| **Your own computer** | Leave `EXPO_PUBLIC_API_URL` empty and [start the backend](https://github.com/otikanelson/BizzBridge#getting-started). The app finds it on port 5000 |
+
+**3. Start**
+
+```bash
+npx expo start
+```
+
+Scan the QR code with Expo Go, or press `a` for an Android emulator. Your phone and computer must be on the same Wi-Fi.
+After changing `.env`, restart with `npx expo start -c`.
+
+> [!TIP]
+> If the app opens but nothing loads from your own computer, Windows Firewall is usually blocking port 5000. Allow
+> Node.js on private networks.
 
 | Command | What it does |
 | --- | --- |
-| `npm run typecheck` | TypeScript |
-| `npm run lint` | ESLint |
-| `npm test` | Unit tests |
+| `npm run typecheck` | Check types with TypeScript |
+| `npm run lint` | Run ESLint |
+| `npm test` | Run the unit tests |
 
-## Deploy the backend first
-
-The app needs the endpoints added in this change (`docs/Mobile-API.md`). Against the older deployed API you can browse,
-log in and manage orders, but messages, notifications, saved items, reviews and account deletion fail.
-
-Set these on Vercel:
-
-- `CLOUDINARY_URL` for photo uploads. Vercel's disk is read-only, so photos can't be saved without it. This fixes the website too.
-- `MAIL_PROVIDER=resend`, `RESEND_API_KEY`, `MAIL_FROM` for real email. "Forgot password" only appears once this is on.
-
-## Where things are
+## Project structure
 
 ```
 src/app/          one file per screen; the path is the address, same as the website
@@ -47,6 +111,13 @@ src/context/      login state, toasts
 src/theme/        colours (light and dark) and fonts
 ```
 
+Built with Expo Router, TanStack Query, Zod and Reanimated. The login token is kept in the phone's Keychain or Keystore.
+
+<details>
+<summary><b>How screens map to the website</b></summary>
+
+<br>
+
 | Website | App |
 | --- | --- |
 | `/`, `/services`, `/services/:id`, `/profile/:id`, `/about` | same |
@@ -57,6 +128,8 @@ src/theme/        colours (light and dark) and fonts
 | order cards | also `/orders/request/:id` and `/orders/booking/:id` |
 | not on the website | `/messages`, `/notifications`, `/saved`, `/addresses`, `/settings`, `/report`, `/forgot-password`, `/welcome` |
 
+</details>
+
 ## Build and publish
 
 ```bash
@@ -66,19 +139,49 @@ npx eas-cli@latest build -p android --profile preview       # an APK to install 
 npx eas-cli@latest build -p android --profile production    # an AAB for Google Play
 ```
 
-`eas init` needs `extra.eas.projectId` in `app.json` to be filled in; if it doesn't do that itself, paste the id there.
+`extra.eas.projectId` in `app.json` must hold your project id. If `eas init` doesn't fill it in, paste it there.
 
-**Push notifications** need that project id and a real build. They don't work in Expo Go on Android. Android also needs
-Firebase credentials: https://docs.expo.dev/push-notifications/fcm-credentials/
+<details>
+<summary><b>Backend settings the app relies on</b></summary>
 
-**Before the stores**
+<br>
+
+- `CLOUDINARY_URL` for photo uploads. Vercel's disk is read-only, so photos can't be saved without it.
+- `MAIL_PROVIDER=resend`, `RESEND_API_KEY` and `MAIL_FROM` for real email. "Forgot password" stays hidden while the
+  provider is `demo`.
+
+</details>
+
+<details>
+<summary><b>Push notifications</b></summary>
+
+<br>
+
+Push needs the EAS project id and a real build. It doesn't work in Expo Go on Android. Android also needs
+[Firebase credentials](https://docs.expo.dev/push-notifications/fcm-credentials/).
+
+</details>
+
+<details>
+<summary><b>Before the app stores</b></summary>
+
+<br>
 
 - Publish a privacy policy page and add its address to both store listings.
-- Someone has to read the `reports` collection in MongoDB; there is no admin screen for it.
+- Decide who reads the `reports` collection in MongoDB. There is no admin screen for it.
 - Change `com.bizzbridge.mobile` in `app.json` now if you want another id. It is fixed after the first release.
 - For website links to open the app, host `/.well-known/assetlinks.json` (Android) and
   `/.well-known/apple-app-site-association` (iOS) on the website.
 
-  Images:
-  <img width="591" height="1280" alt="bizzbridge-app-ad" src="https://github.com/user-attachments/assets/d6fa3a69-fdf2-4959-889e-8813e42fc1cc" />
+</details>
 
+## Built by
+
+| Name | Role | Links |
+| --- | --- | --- |
+| **Otika Somto Nelson** | Mobile Developer | [GitHub](https://github.com/otikanelson) · [LinkedIn](https://www.linkedin.com/in/otika-somtochukwu-0318622b2/) · [Portfolio](https://nelsonotika.vercel.app/) |
+| **Opara Chukwemeka Victor** | Backend Specialist | [GitHub](https://github.com/whitebl3ck) · [LinkedIn](https://www.linkedin.com/in/vopara/) |
+
+## License
+
+MIT, the same as the [main bizzbridge repo](https://github.com/otikanelson/BizzBridge/blob/main/LICENSE).
